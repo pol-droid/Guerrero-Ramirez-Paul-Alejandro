@@ -1,0 +1,39 @@
+log_format drvtw '$remote_addr - $remote_user [$time_local] '
+                 '"$request" $status $body_bytes_sent '
+                 '"$http_referer" "$http_user_agent" '
+                 '$scheme://$host [$request_time]';
+
+server {
+    listen 8000 default_server;
+
+    root /var/www/drv_tw/html;
+
+    set_real_ip_from 0.0.0.0/0;
+    real_ip_header X-Forwarded-For;
+    
+    keepalive_timeout 10s;
+    fastcgi_read_timeout 120s;
+
+    location ~ ^/(index|info).php$ {
+        fastcgi_pass unix:/run/php/php7.4-fpm.sock;
+        include snippets/fastcgi-php.conf;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    }
+
+    location /drvtw_private/ {
+        deny all;
+    }
+
+    location / {
+        try_files /$host$uri /$host$uri/index.html /index.php$is_args$query_string;
+    }
+
+    access_log /var/log/nginx/drv_tw-access.log drvtw;
+    error_log /var/log/nginx/drv_tw-error.log;
+
+	location /nginx_status {
+		stub_status on;
+		allow 127.0.0.1;
+		deny all;
+	}
+}

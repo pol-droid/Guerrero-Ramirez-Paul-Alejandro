@@ -1,0 +1,81 @@
+SSL cert auto renewal by acme.sh (run on proxy server)
+
+For your.domain, *.your.domain, and *.on.your.domain
+
+curl https://get.acme.sh | sh -s email=YOUR_EMAIL
+# Set credentials for your DNS provider - see https://github.com/acmesh-official/acme.sh/wiki/dnsapi
+# Example for Cloudflare:
+# export CF_Token="YOUR_CF_TOKEN"
+~/.acme.sh/acme.sh --server letsencrypt --issue -d 'your.domain' -d '*.your.domain' -d '*.on.your.domain' --dns dns_cf --log
+
+sudo mkdir /var/cache/nginx
+sudo chown www-data:www-data /var/cache/nginx/
+sudo service nginx restart
+
+# Optional: Nginx Amplify monitoring
+curl -sS -L -O \
+https://github.com/nginxinc/nginx-amplify-agent/raw/master/packages/install.sh && \
+API_KEY='YOUR_NGINX_AMPLIFY_API_KEY' sh ./install.sh
+
+====================
+
+DrvTW on Ubuntu 20.04
+
+1. Nginx, PHP-FPM, PHP-Mongodb, PHP-mbstring, GIT
+sudo apt install -y nginx php-fpm php-mongodb php-mbstring php-curl php-dom git
+pm = static
+pm.max_children = 256
+pm.max_requests = 500
+slowlog = /var/log/php/php-$pool.log.slow
+request_slowlog_timeout = 60s
+pm.status_path = /php-fpm-status
+sudo mkdir /var/log/php
+sudo chown www-data:www-data /var/log/php
+sudo service php7.4-fpm restart
+
+2. MongoDB CE: https://docs.mongodb.com/manual/tutorial/install-mongodb-on-ubuntu/
+wget -qO - https://www.mongodb.org/static/pgp/server-4.4.asc | sudo apt-key add -
+echo "deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/ubuntu focal/mongodb-org/4.4 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-4.4.list
+sudo apt-get update
+sudo apt-get install -y mongodb-org
+
+3. Clone DrvTW
+git clone https://github.com/YOUR_ORG/drvtw_oss.git
+sudo mv drvtw_oss/ /var/www/drv_tw
+sudo chown -R YOUR_USER:www-data /var/www/drv_tw
+
+4. Create d2w log dir
+sudo mkdir /var/log/d2w
+sudo chown www-data:adm /var/log/d2w
+
+5. Configure credentials
+cp /var/www/drv_tw/html/drvtw_private/drvtw_creds.example.php \
+   /var/www/drv_tw/html/drvtw_private/drvtw_creds.php
+# Edit drvtw_creds.php and fill in your OAuth and MongoDB credentials
+
+6. Activate DrvTW
+sudo rm /etc/nginx/sites-enabled/default
+sudo ln -s /var/www/drv_tw/nginx_drvtw /etc/nginx/sites-enabled/.
+sudo service nginx restart
+
+7. TEST with tunnelled MongoDB (if DB is on a separate host)
+ssh -4fN -L27017:127.0.0.1:27017 YOUR_USER@db-host
+
+8. Init MongoDB
+sudo service mongod start
+mongo setup/mongod/init.js  # prompts for admin password
+sudo cp setup/mongod/mongod.conf /etc/.
+# Generate your own SSL cert: sudo openssl req -newkey rsa:2048 -new -x509 -days 3650 \
+#   -nodes -out /etc/ssl/mongodb.pem -keyout /etc/ssl/mongodb.pem
+mongo -u "YOUR_ADMIN_USER" --ssl --sslAllowInvalidCertificates --sslAllowInvalidHostnames
+
+9. Create MongoDB indexes
+db.cache_gd.createIndex({userId:1,version:1,urlHash:1})
+db.accessTokens.createIndex({userId:1,service:1})
+
+10. Activate swap
+
+11. Increase connections
+sudo vi /etc/sysctl.conf
+net.ipv4.tcp_tw_reuse=1
+net.core.somaxconn=1024

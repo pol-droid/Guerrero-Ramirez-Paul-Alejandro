@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=300, initial-scale=1" name="viewport">
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<title>Admin Console - DriveToWeb</title>
+<base href="https://www.drv.tw">
+<link rel="stylesheet" type="text/css" href="/inc/wd.css">
+<link rel="stylesheet" type="text/css" href="/inc/wd-s.css" media="screen and (max-width: 580px)">
+<link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css">
+<!-- Loads either as "...?a=admin" or /.b/gd/ /.b/od/ -->
+</head>
+<body class="hidden">
+    <h1 class="bar">Admin Panel</h1>
+    <div class="main instructions">
+        <h2>Congratulations!</h2>
+        <p>In a moment, you will find links to all your web pages below.</p>
+        <p>Your pages are cached for faster access. As a result, your edits may not be shown immediately.
+            <b>After you change your content, please press <u>CTRL-F5</u> or <u>SHIFT-F5</u> in your browser to 
+            force a refresh.</b></p>
+        <div class="readmore" data-target="moreExample"></div>
+        <div id="moreExample" class="more">
+            <p>Read the <a href="https://docs-of.drv.tw" target="_blank">DriveToWeb Docs</a> and learn about:</p>
+            <ul>
+                <li><a href="https://docs-of.drv.tw/application/static-blogs/" target="_blank">Blogging</a> with static 
+                    generators;</li>
+                <li>Using a <a href="https://docs-of.drv.tw/how-to/using-custom-domain-name/" 
+                    target="_blank">your own domain name</a> to build your branded website;</li>
+                <li>Using a <a href="https://docs-of.drv.tw/how-to/using-cdn/" target="_blank">CDN</a> to 
+                    accelerate content access and provide security.</li>
+            </ul>        
+            <p>You can access this administrative panel when you sign in from <a href="/">DriveToWeb</a>. 
+                This admin page is only visible to you, the owner of this cloud drive account.</p>
+            <p>Have a suggestion for improvement? <a href="mailto:drvtw@outlook.com">Tell us</a>
+                by email. Please send us your generous <a href="/supportus.html">support</a>.</p>
+        </div>
+
+        <h2>Your web pages</h2>
+        <div id="looking">
+            <p>Searching for HTML documents on your cloud drive. This may take a moment.</p>
+            <div class="centered">
+                <i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
+                <span class="sr-only">Loading...</span>
+            </div>
+            <p>If you have not uploaded your files, now is the time to 
+                do it. Reload this page when you have finished.</p>
+        </div>
+        <div id="found" class="hidden">
+            <p>The following web pages are found. Please shared them publicly via your cloud drive 
+                if you wish to view them via URLs.</p>
+            <ul id="htmlLinks"></ul>
+        </div>
+        <div id="nofile" class="hidden">
+            <p>We were unable to discover any HTML page in your cloud drive account to show. Please 
+                upload some and reload this page when you have done so.</p>
+        </div>
+
+
+    </div>
+    <div id="footnotes">
+        <div class="left">
+            <a href="/">Home / Sign-in</a>
+            <a href="/tos.html" target="_blank">Terms</a>
+            <a href="/privacy.html" target="_blank">Privacy</a>
+            <a href="https://twitter.com/drv_tw" target="_blank">Twitter</a>
+            <a href="mailto:drvtw@outlook.com">Email</a>
+            <a href="https://docs-of.drv.tw" target="_blank">Docs</a>
+            <a href="/supportus.html" title="Your support is greatly appreciated!" 
+                class="highlight">Support us</a>
+        </div>
+        <div class="right">
+            <div id="google_translate_element"></div>
+        </div>
+    </div>
+<script type="text/javascript">
+function googleTranslateElementInit() {new google.translate.TranslateElement({pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE, gaTrack: true, gaId: 'UA-85417367-1'}, 'google_translate_element');}
+</script><script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script src="https://code.jquery.com/jquery-3.1.1.min.js" integrity="sha256-hVVnYaiADRTO2PzUGmuLJr8BLUSjGIZsDYGmIJLv2b8=" crossorigin="anonymous"></script>
+<script src="/inc/punycode-2.1.0.min.js"></script>
+<script src="/inc/admin.min.js"></script>
+</body>
+</html>
